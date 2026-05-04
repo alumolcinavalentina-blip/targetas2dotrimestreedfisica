@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educación Física — Temas 8, 9 y 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f5f0e8;--paper:#fffef9;--ink:#2c2416;--dim:#7a6e5f;--line:#e0d8c8;
+  --c1:#c0392b;--c2:#2980b9;--c3:#27ae60;--c4:#8e44ad;--c5:#e67e22;--c6:#16a085;--c7:#d35400;--c8:#1a5276;--c9:#117a65;
+  --shadow:0 2px 8px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.06);
+}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;padding:32px 16px 60px;}
+
+.header{text-align:center;max-width:720px;margin:0 auto 36px;}
+.header-label{font-family:'Inter',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:10px;}
+.header h1{font-family:'Lora',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:600;color:var(--ink);line-height:1.2;}
+.header p{margin-top:10px;font-size:.88rem;color:var(--dim);line-height:1.6;}
+.divider{width:60px;height:2px;background:var(--ink);margin:18px auto 0;opacity:.15;}
+
+.tema-label{text-align:center;max-width:1100px;margin:0 auto 12px;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dim);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:1100px;margin:0 auto 36px;}
+
+.card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--cc);padding:22px 20px 18px;cursor:pointer;position:relative;transition:box-shadow .2s,transform .2s;box-shadow:var(--shadow);}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1);}
+.card-num{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--cc);font-weight:600;margin-bottom:6px;}
+.card h2{font-family:'Lora',serif;font-size:1rem;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:8px;}
+.card-preview{font-size:.82rem;color:var(--dim);line-height:1.55;}
+.card-footer{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.75rem;color:var(--cc);font-weight:600;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center;}
+.card-footer span{opacity:.5;font-size:.7rem;color:var(--dim);}
+
+.cc1{--cc:#c0392b;} .cc2{--cc:#2980b9;} .cc3{--cc:#27ae60;} .cc4{--cc:#8e44ad;} .cc5{--cc:#e67e22;} .cc6{--cc:#16a085;} .cc7{--cc:#d35400;} .cc8{--cc:#1a5276;} .cc9{--cc:#117a65;}
+
+.ov{position:fixed;inset:0;background:rgba(44,36,22,0.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px 32px;opacity:0;pointer-events:none;transition:opacity .25s;overflow-y:auto;}
+.ov.on{opacity:1;pointer-events:all;}
+.modal{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--mc);width:100%;max-width:820px;margin:auto;transform:translateY(12px) scale(.98);transition:transform .28s;box-shadow:0 8px 40px rgba(0,0,0,0.15);}
+.ov.on .modal{transform:none;}
+.mhead{padding:22px 26px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:0;background:var(--paper);z-index:5;}
+.mnum{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:4px;}
+.mtitle{font-family:'Lora',serif;font-size:1.15rem;font-weight:600;color:var(--ink);}
+.mclose{background:none;border:1px solid var(--line);color:var(--dim);width:30px;height:30px;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .2s,color .2s;}
+.mclose:hover{border-color:var(--mc);color:var(--ink);}
+.mbody{padding:24px 26px 36px;}
+
+.sec{margin-bottom:24px;}
+.sec-title{font-size:.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+.def{background:#f9f6f0;border-left:3px solid var(--mc);padding:10px 14px;margin-bottom:12px;font-size:.9rem;line-height:1.65;color:var(--ink);}
+.def strong{color:var(--mc);}
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:7px;}
+ul.clean li{display:flex;gap:10px;font-size:.88rem;line-height:1.6;color:#3a3228;}
+ul.clean li::before{content:'—';color:var(--mc);flex-shrink:0;font-weight:600;}
+ul.clean li strong{color:var(--ink);}
+table.t{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:4px;}
+table.t th{background:#f0ebe0;color:var(--ink);font-weight:600;padding:8px 12px;text-align:left;border:1px solid var(--line);}
+table.t td{padding:8px 12px;border:1px solid var(--line);color:#3a3228;vertical-align:top;line-height:1.5;}
+table.t tr:nth-child(even) td{background:#faf7f2;}
+.kc{display:inline-block;background:#f0ebe0;border:1px solid var(--line);padding:2px 8px;font-size:.78rem;font-weight:600;color:var(--ink);margin:2px 2px 4px 0;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+@media(max-width:540px){.two{grid-template-columns:1fr;}}
+.box{background:#f9f6f0;border:1px solid var(--line);padding:13px 14px;}
+.box h4{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:8px;}
+.summary{background:#f0ebe0;border:1px solid #d8d0bc;padding:13px 16px;margin-top:24px;}
+.summary-label{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:5px;}
+.summary p{font-family:'Lora',serif;font-size:.9rem;font-style:italic;line-height:1.7;color:var(--ink);}
+
+.mc1{--mc:#c0392b;} .mc2{--mc:#2980b9;} .mc3{--mc:#27ae60;} .mc4{--mc:#8e44ad;} .mc5{--mc:#e67e22;} .mc6{--mc:#16a085;} .mc7{--mc:#d35400;} .mc8{--mc:#1a5276;} .mc9{--mc:#117a65;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Educación Física · 2.º Trimestre</div>
+  <h1>Baloncesto, Voleibol y Orientación</h1>
+  <p>9 tarjetas · Haz clic para ver el contenido completo</p>
+  <div class="divider"></div>
+</div>
+
+<!-- TEMA 8: BALONCESTO -->
+<div class="tema-label">Tema 8 — Baloncesto</div>
+<div class="grid">
+  <div class="card cc1" onclick="open_(0)">
+    <div class="card-num">Tarjeta 01</div>
+    <h2>Historia del Baloncesto</h2>
+    <p class="card-preview">Origen en 1891 en Springfield, expansión en la Segunda Guerra Mundial e introducción en España en 1921.</p>
+    <div class="card-footer">Ver contenido completo <span>3 hitos</span></div>
+  </div>
+  <div class="card cc2" onclick="open_(1)">
+    <div class="card-num">Tarjeta 02</div>
+    <h2>El Juego: Normas Básicas</h2>
+    <p class="card-preview">Terreno, duración, inicio del partido, composición de equipos, cambios y sistema de puntuación.</p>
+    <div class="card-footer">Ver contenido completo <span>6 apartados</span></div>
+  </div>
+  <div class="card cc3" onclick="open_(2)">
+    <div class="card-num">Tarjeta 03</div>
+    <h2>Infracciones, Técnica y Posiciones</h2>
+    <p class="card-preview">Pasos, dobles, campo atrás, reglas de tiempo, técnica individual y especialización por posición.</p>
+    <div class="card-footer">Ver contenido completo <span>5 secciones</span></div>
+  </div>
+</div>
+
+<!-- TEMA 9: VOLEIBOL -->
+<div class="tema-label">Tema 9 — Voleibol</div>
+<div class="grid">
+  <div class="card cc4" onclick="open_(3)">
+    <div class="card-num">Tarjeta 04</div>
+    <h2>Historia del Voleibol</h2>
+    <p class="card-preview">Creado en 1885 por William Morgan, primer mundial en 1949 y deporte olímpico en Tokio 1964.</p>
+    <div class="card-footer">Ver contenido completo <span>3 hitos</span></div>
+  </div>
+  <div class="card cc5" onclick="open_(4)">
+    <div class="card-num">Tarjeta 05</div>
+    <h2>Normas e Infracciones del Voleibol</h2>
+    <p class="card-preview">Terreno, duración por sets, composición del equipo, puntuación y principales infracciones.</p>
+    <div class="card-footer">Ver contenido completo <span>5 apartados</span></div>
+  </div>
+  <div class="card cc6" onclick="open_(5)">
+    <div class="card-num">Tarjeta 06</div>
+    <h2>Técnica del Voleibol</h2>
+    <p class="card-preview">Servicio bajo y alto, toque de antebrazos, toque de dedos (colocación), remate y bloqueo.</p>
+    <div class="card-footer">Ver contenido completo <span>5 gestos técnicos</span></div>
+  </div>
+</div>
+
+<!-- TEMA 10: ORIENTACIÓN -->
+<div class="tema-label">Tema 10 — Orientación</div>
+<div class="grid">
+  <div class="card cc7" onclick="open_(6)">
+    <div class="card-num">Tarjeta 07</div>
+    <h2>Historia y Origen de la Orientación</h2>
+    <p class="card-preview">Militares escandinavos a finales del s. XIX, primer gran carrera de Killander en Estocolmo e introducción en España en 1960.</p>
+    <div class="card-footer">Ver contenido completo <span>3 hitos</span></div>
+  </div>
+  <div class="card cc8" onclick="open_(7)">
+    <div class="card-num">Tarjeta 08</div>
+    <h2>Tipos de Carrera y Elementos</h2>
+    <p class="card-preview">Formatos individual, score y relevos. Hitos, mapa, brújula y simbología de colores.</p>
+    <div class="card-footer">Ver contenido completo <span>4 secciones</span></div>
+  </div>
+  <div class="card cc9" onclick="open_(8)">
+    <div class="card-num">Tarjeta 09</div>
+    <h2>Reglamento de Orientación</h2>
+    <p class="card-preview">Silencio, orden de controles, respeto al entorno, descalificaciones y obligaciones en caso de accidente.</p>
+    <div class="card-footer">Ver contenido completo <span>7 normas</span></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="ov" id="ov" onclick="bgClose(event)">
+  <div class="modal" id="mo">
+    <div class="mhead">
+      <div>
+        <div class="mnum" id="mnum"></div>
+        <div class="mtitle" id="mtitle"></div>
+      </div>
+      <button class="mclose" onclick="close_()">✕</button>
+    </div>
+    <div class="mbody" id="mbody"></div>
+  </div>
+</div>
+
+<script>
+const D=[
+// 01 ── HISTORIA DEL BALONCESTO
+{num:"Tarjeta 01",title:"Historia del Baloncesto",c:"mc1",html:`
+<div class="sec">
+  <div class="sec-title">Origen</div>
+  <div class="def"><strong>1891 — Springfield, Massachusetts.</strong> El profesor de Educación Física James Naismith ideó un juego de equipo para practicar en el gimnasio durante el invierno. Clavó dos cestas en los extremos de la pista: <em>basket</em> (cesta) + <em>ball</em> (balón).</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Expansión mundial</div>
+  <div class="def">La auténtica expansión tuvo lugar durante la <strong>Segunda Guerra Mundial</strong>, a través de los soldados del ejército americano que lo difundieron por todo el mundo.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Llegada a España</div>
+  <div class="def">El sacerdote <strong>Eusebio Millán</strong>, que conoció el baloncesto en Cuba, lo introdujo en España en <strong>1921</strong> en la escuela Sant Antoni de Barcelona.</div>
+</div>
+<div class="summary"><div class="summary-label">Resumen</div><p>Del gimnasio de Springfield en 1891 al mundo entero vía la Segunda Guerra Mundial, el baloncesto llegó a España en 1921 de la mano del padre Eusebio Millán.</p></div>
+`},
+
+// 02 ── EL JUEGO: NORMAS BÁSICAS
+{num:"Tarjeta 02",title:"El Juego: Normas Básicas",c:"mc2",html:`
+<div class="sec">
+  <div class="sec-title">Terreno de juego</div>
+  <div class="def"><strong>Europa:</strong> 28 × 15 m &nbsp;|&nbsp; <strong>EE.UU.:</strong> 28,65 × 15,24 m</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Objetivo y duración</div>
+  <ul class="clean">
+    <li><strong>Objetivo:</strong> introducir la pelota en la canasta rival. Gana quien consigue más puntos.</li>
+    <li><strong>Duración:</strong> 4 periodos de 10 min (Europa). Cronómetro se detiene con el pitido.</li>
+    <li><strong>Descansos:</strong> entre 2.º y 3.er tiempo (10-15 min); entre 1.º y 3.er tiempo (2 min).</li>
+    <li><strong>Prórroga:</strong> 5 minutos.</li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">Inicio y composición</div>
+  <ul class="clean">
+    <li><strong>Salto inicial:</strong> el árbitro lanza la pelota al aire. El equipo ganador saca en el último cuarto.</li>
+    <li><strong>Equipo:</strong> máximo 12 / mínimo 8 jugadores; 5 en pista.</li>
+    <li><strong>Cambios:</strong> ilimitados (en algunas categorías inferiores solo en el último cuarto).</li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">Sistema de puntuación</div>
+  <table class="t">
+    <tr><th>Situación</th><th>Puntos</th></tr>
+    <tr><td>Enceste fuera de 6,25 m (6,75 m profesionales)</td><td>3 puntos</td></tr>
+    <tr><td>Enceste dentro de 6,25 m / 6,75 m</td><td>2 puntos</td></tr>
+    <tr><td>Tiro libre</td><td>1 punto</td></tr>
+  </table>
+</div>
+<div class="summary"><div class="summary-label">Resumen</div><p>Cuatro periodos de 10 minutos, 5 jugadores por equipo en pista, cambios ilimitados y tres zonas de puntuación: 1, 2 o 3 puntos según la distancia.</p></div>
+`},
+
+// 03 ── INFRACCIONES, TÉCNICA Y POSICIONES
+{num:"Tarjeta 03",title:"Infracciones, Técnica y Posiciones",c:"mc3",html:`
+<div class="sec">
+  <div class="sec-title">Principales infracciones</div>
+  <table class="t">
+    <tr><th>Infracción</th><th>Descripción</th></tr>
+    <tr><td><strong>Pasos</strong></td><td>Correr sin botar. Solo se permiten 2 pasos sin botar.</td></tr>
+    <tr><td><strong>Dobles</strong></td><td>Botar con las dos manos, por encima de la cintura o volver a botar tras agarrar.</td></tr>
+    <tr><td><strong>Campo atrás</strong></td><td>Retroceder con el balón al campo defensivo.</td></tr>
+    <tr><td><strong>24 seg.</strong></td><td>Tiempo máximo para atacar sin lanzar a canasta.</td></tr>
+    <tr><td><strong>5 seg.</strong></td><td>Tiempo máximo con el balón en posesión sin actuar.</td></tr>
+    <tr><td><strong>3 seg.</strong></td><td>Tiempo máximo de un atacante dentro de la zona.</td></tr>
+    <tr><td><strong>Falta personal</strong></td><td>Contacto físico antirreglamentario. A 5 faltas (Europa) o 6 (NBA) → expulsión.</td></tr>
+  </table>
+</div>
+<div class="sec">
+  <div class="sec-title">Técnica individual</div>
+  <ul class="clean">
+    <li><strong>Posición de base:</strong> peso equilibrado en ambas piernas, mirada al frente.</li>
+    <li><strong>Bote:</strong> alto para avanzar rápido, bajo para proteger.</li>
+    <li><strong>Dribbling:</strong> esquivar rivales en 1 vs 1.</li>
+    <li><strong>Pase:</strong> elemento fundamental (picado, de pecho, béisbol, por encima de cabeza).</li>
+    <li><strong>Pivotar:</strong> un pie fijo en el suelo mientras gira con el libre.</li>
+    <li><strong>Tiro media/larga distancia:</strong> pies separados, piernas flexionadas, golpe de muñeca y dedos.</li>
+    <li><strong>Entrada a canasta:</strong> 2 pasos sin botar y elevar la pelota en fase aérea.</li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">Posiciones y defensa</div>
+  <div class="two">
+    <div class="box"><h4>Posiciones</h4>
+      <ul class="clean">
+        <li><strong>Base:</strong> director del juego, talla más baja.</li>
+        <li><strong>Alas</strong> (escolta/alero): bote, pase y tiro exterior.</li>
+        <li><strong>Pívots</strong> (ala-pívot/pívot): rebote, más altos.</li>
+      </ul>
+    </div>
+    <div class="box"><h4>Sistemas defensivos</h4>
+      <ul class="clean">
+        <li><strong>Individual:</strong> cada defensor marca a un atacante.</li>
+        <li><strong>Zona:</strong> cada jugador defiende un área (2-3 o 3-2).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="summary"><div class="summary-label">Resumen</div><p>Las infracciones más comunes son pasos, dobles y violaciones de tiempo. La técnica se centra en bote, pase, pivotar y tiro; las posiciones se especializan por talla y habilidad.</p></div>
+`},
+
+// 04 ── HISTORIA DEL VOLEIBOL
+{num:"Tarjeta 04",title:"Historia del Voleibol",c:"mc4",html:`
+<div class="sec">
+  <div class="sec-title">Origen</div>
+  <div class="def"><strong>1885 — EE.UU.</strong> El profesor de Educación Física <strong>William Morgan</strong> quería crear un deporte parecido al tenis en el que pudieran participar más personas simultáneamente.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Expansión</div>
+  <div class="def">A principios del siglo XX ya era muy popular en EE.UU. Su expansión por Europa llevó al primer <strong>Campeonato del Mundo en 1949</strong>.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Voleibol olímpico</div>
+  <div class="def">Se convirtió en deporte olímpico en los <strong>Juegos de Tokio 1964</strong>.</div>
+</div>
+<div class="summary"><div class="summary-label">Resumen</div><p>Creado en 1885 por William Morgan, el voleibol llegó al mundo en 1949 con su primer mundial y debutó en los Juegos Olímpicos de Tokio en 1964.</p></div>
+`},
+
+// 05 ── NORMAS E INFRACCIONES DEL VOLEIBOL
+{num:"Tarjeta 05",title:"Normas e Infracciones del Voleibol",c:"mc5",html:`
+<div class="sec">
+  <div class="sec-title">Terreno de juego</div>
+  <div class="def"><strong>Interior:</strong> 18 × 9 m, red a 2,43 m (hombres) / 2,24 m (mujeres). <strong>Playa:</strong> 16 × 8 m.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Duración y puntuación</div>
+  <ul class="clean">
+    <li><strong>Duración:</strong> sin tiempo fijo; mejor de 5 sets (gana quien llega primero a 3).</li>
+    <li><strong>Sets 1-4:</strong> a 25 puntos con ventaja mínima de 2.</li>
+    <li><strong>5.º set:</strong> a 15 puntos con ventaja de 2.</li>
+    <li><strong>Equipo:</strong> 12 jugadores máximo; 6 en pista. Hasta 6 cambios por set.</li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">Normas principales</div>
+  <ul class="clean">
+    <li>El balón se puede jugar fuera de los límites siempre que no toque el suelo.</li>
+    <li>El saque puede ejecutarse desde cualquier punto de la línea de fondo.</li>
+    <li>Se puede tocar con cualquier parte del cuerpo sin retención.</li>
+    <li>Si el saque toca la red y pasa, es válido.</li>
+    <li>El balón sobre la línea es válido.</li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">Infracciones</div>
+  <table class="t">
+    <tr><th>Infracción</th><th>Descripción</th></tr>
+    <tr><td><strong>Cuatro toques</strong></td><td>Solo 3 toques + bloqueo por equipo.</td></tr>
+    <tr><td><strong>Dos toques seguidos</strong></td><td>Un jugador no puede dar más de 2 toques consecutivos.</td></tr>
+    <tr><td><strong>Retención</strong></td><td>La pelota siempre se golpea, nunca se coge.</td></tr>
+    <tr><td><strong>Red</strong></td><td>No tocar la red ni traspasar la línea central.</td></tr>
+    <tr><td><strong>Rotación</strong></td><td>Al ganar punto tras saque rival, rotar en sentido horario.</td></tr>
+  </table>
+</div>
+<div class="summary"><div class="summary-label">Resumen</div><p>Sets a 25 puntos, 6 jugadores en pista, 3 toques por equipo y rotación obligatoria. Las infracciones más comunes: cuatro toques, doble toque y retención.</p></div>
+`},
+
+// 06 ── TÉCNICA DEL VOLEIBOL
+{num:"Tarjeta 06",title:"Técnica del Voleibol",c:"mc6",html:`
+<div class="sec">
+  <div class="sec-title">Servicio</div>
+  <div class="two">
+    <div class="box"><h4>Servicio bajo</h4>El más sencillo. Se golpea con la palma o con la parte interna de la muñeca desde abajo.</div>
+    <div class="box"><h4>Servicio alto</h4>Más difícil pero efectivo. Se golpea por encima de la cabeza. Variantes: normal (tenis) o flotante.</div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">Gestos técnicos defensivos</div>
+  <div class="def"><strong>Toque de antebrazos:</strong> forma habitual de recibir un servicio o remate. Se crea una superficie de contacto con los dos antebrazos a ~45° y se semiflexionan las piernas acompañando el impacto.</div>
+  <div class="def"><strong>Bloqueo:</strong> acción defensiva para evitar que el balón cruce la red tras un remate. Pueden participar hasta 3 jugadores a la vez.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Gestos técnicos ofensivos</div>
+  <div class="def"><strong>Toque de dedos (colocación):</strong> golpe simultáneo con los dedos de las dos manos para colocar el balón en condiciones óptimas para el remate.</div>
+  <div class="def"><strong>Remate:</strong> último golpe de una jugada. El más espectacular y eficaz. Requiere coordinar el salto con la trayectoria de la pelota; se golpea con la palma de la mano.</div>
+</div>
+<div class="summary"><div class="summary-label">Resumen</div><p>Los cinco gestos clave: saque (bajo/alto), toque de antebrazos (recepción), colocación con dedos, remate con palma y bloqueo (hasta 3 jugadores).</p></div>
+`},
+
+// 07 ── HISTORIA DE LA ORIENTACIÓN
+{num:"Tarjeta 07",title:"Historia y Origen de la Orientación",c:"mc7",html:`
+<div class="sec">
+  <div class="sec-title">Origen militar</div>
+  <div class="def">Los <strong>militares escandinavos</strong> fueron los primeros en organizar carreras de orientación para preparar a sus soldados a finales del siglo XIX.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Nacimiento del deporte</div>
+  <div class="def">El sueco <strong>Ernst Killander</strong> organizó la primera gran carrera de orientación, reuniendo a más de 200 corredores en Estocolmo. Es considerado el <strong>padre del deporte de orientación</strong>.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Historia en España</div>
+  <ul class="clean">
+    <li>Introducida a través de las <strong>Fuerzas Armadas</strong> alrededor de 1960.</li>
+    <li>En <strong>1971</strong>, el profesor de Esgrima del INEF (Madrid), <strong>Martin Harald Kronlund</strong>, la incluyó como contenido académico.</li>
+  </ul>
+</div>
+<div class="summary"><div class="summary-label">Resumen</div><p>De los ejércitos escandinavos del s. XIX al deporte popular gracias a Killander. En España llega vía el ejército en 1960 y entra en la educación física en 1971.</p></div>
+`},
+
+// 08 ── TIPOS DE CARRERA Y ELEMENTOS
+{num:"Tarjeta 08",title:"Tipos de Carrera y Elementos",c:"mc8",html:`
+<div class="sec">
+  <div class="sec-title">¿Qué es una carrera de orientación?</div>
+  <div class="def">Actividad de campo a través <strong>sin camino definido</strong> en la que el participante debe pasar por unos <strong>controles señalados en un mapa</strong>. Se puede hacer a pie (individual o grupo) o en bicicleta.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Formatos de carrera</div>
+  <table class="t">
+    <tr><th>Modalidad</th><th>Descripción</th></tr>
+    <tr><td><strong>Individual</strong></td><td>La más común. Cada corredor tiene hora de salida y sigue el orden indicado.</td></tr>
+    <tr><td><strong>Score</strong></td><td>El corredor encuentra todas las marcas en cualquier orden.</td></tr>
+    <tr><td><strong>Relevos</strong></td><td>Cada relevista hace su carrera individualmente; se suman los tiempos.</td></tr>
+  </table>
+</div>
+<div class="sec">
+  <div class="sec-title">Elementos de la carrera</div>
+  <ul class="clean">
+    <li><strong>Hitos / Balizas:</strong> banderola en forma de prisma triangular que señala el control.</li>
+    <li><strong>Mapa:</strong> elemento más importante. Se elabora uno por carrera. Escalas: 1:15 000 y 1:10 000.</li>
+    <li><strong>Brújula:</strong> indica el norte geográfico para orientar el mapa. Útil pero no imprescindible.</li>
+    <li><strong>Tarjeta de control:</strong> se sella en cada baliza. Si se pierde, no se suele dar otra.</li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">Código de colores del mapa</div>
+  <table class="t">
+    <tr><th>Color</th><th>Significado</th></tr>
+    <tr><td>Negro / Gris</td><td>Elementos rocosos, construcciones, caminos</td></tr>
+    <tr><td>Marrón</td><td>Curvas de nivel (formas del terreno)</td></tr>
+    <tr><td>Azul</td><td>Agua: ríos, pantanos…</td></tr>
+    <tr><td>Amarillo</td><td>Zonas abiertas sin árboles</td></tr>
+    <tr><td>Verde</td><td>Vegetación que ralentiza (más oscuro = más espeso)</td></tr>
+    <tr><td>Blanco</td><td>Zona boscosa transitable</td></tr>
+    <tr><td>Púrpura / Rojo</td><td>Circuito del recorrido</td></tr>
+  </table>
+</div>
+<div class="summary"><div class="summary-label">Resumen</div><p>Tres formatos de carrera (individual, score, relevos), cinco elementos clave (mapa, baliza, brújula, tarjeta de control y leyenda) y siete colores estándar en el mapa.</p></div>
+`},
+
+// 09 ── REGLAMENTO DE ORIENTACIÓN
+{num:"Tarjeta 09",title:"Reglamento de Orientación",c:"mc9",html:`
+<div class="sec">
+  <div class="sec-title">Normas básicas</div>
+  <ul class="clean">
+    <li>La competición se hace en <strong>silencio</strong>. Está prohibido intercambiar información.</li>
+    <li><strong>No se puede seguir</strong> a otro orientador.</li>
+    <li>El orientador debe respetar propiedades privadas, cultivos, zonas de repoblación y al resto de personas.</li>
+    <li>El recorrido se realiza siguiendo el <strong>orden oficial</strong> de los controles.</li>
+    <li>En caso de <strong>accidente</strong>, es obligatorio prestar asistencia.</li>
+    <li>Hay que <strong>cuidar el medio natural</strong>.</li>
+    <li>Si se abandona la carrera, es <strong>obligatorio avisar</strong>.</li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">Causas de descalificación</div>
+  <div class="def">Será descalificado quien: <strong>pierda o manipule</strong> la tarjeta de control, no pase todos los controles o los realice <strong>en un orden diferente</strong> al oficial.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Tarjeta de control</div>
+  <div class="def">Documento individual que se sella en cada baliza. <strong>Si se pierde, no se suele dar otra</strong>, lo que implica la descalificación automática.</div>
+</div>
+<div class="summary"><div class="summary-label">Resumen</div><p>Silencio, respeto al entorno, orden de controles y cuidado del medio natural son los pilares del reglamento. Perder la tarjeta de control implica la descalificación.</p></div>
+`}
+];
+
+function open_(i){
+  const d=D[i],ov=document.getElementById('ov'),mo=document.getElementById('mo');
+  mo.className='modal '+d.c;
+  document.getElementById('mnum').textContent=d.num;
+  document.getElementById('mtitle').textContent=d.title;
+  document.getElementById('mbody').innerHTML=d.html;
+  ov.classList.add('on');
+  document.body.style.overflow='hidden';
+  ov.scrollTop=0;
+}
+function close_(){
+  document.getElementById('ov').classList.remove('on');
+  document.body.style.overflow='';
+}
+function bgClose(e){if(e.target===document.getElementById('ov'))close_();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close_();});
+</script>
+</body>
+</html>
